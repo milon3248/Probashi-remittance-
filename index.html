@@ -3,201 +3,188 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROBASHI REMITTANCE PRO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROBASHI REMITTANCE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#17352f}
-header{background:#073b35;color:white;padding:22px;text-align:center}
-.container{max-width:520px;margin:20px auto;padding:14px}
-.card{background:white;padding:19px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 12px #0001}
-h3{color:#08745d}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-button{width:100%;padding:13px;background:#08745d;color:white;border:0;border-radius:8px;margin:6px 0;font-size:15px}
-.secondary{background:#e6f2ee;color:#08745d}
-.danger{background:#b83232}
+body{margin:0;background:#f2f5fa;font-family:Arial,sans-serif;color:#17243b}
+header{background:linear-gradient(135deg,#071b3b,#123d70);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+.brand{font-size:21px;font-weight:bold;color:#f4c75e}
+header p{color:#d5e2f3;font-size:13px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;padding:19px;border-radius:17px;margin:14px 0;box-shadow:0 5px 20px #14294a12}
+h2{font-size:19px;margin-top:5px}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #dce3ed;font-size:15px}
+button{background:#123d70;color:white;border:0;font-weight:bold;cursor:pointer}
+.gold{background:#d9a932;color:#102344}
+.secondary{background:#eaf0f8;color:#123d70}
+.small{font-size:12px;color:#6c7a90}
+.stat{background:#102e56;color:white;padding:16px;border-radius:13px}
+.stat strong{display:block;font-size:23px;color:#f4c75e;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:12px;background:#f5f7fb;border-radius:10px;margin:8px 0;font-size:14px}
 .hidden{display:none}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#e6f2ee;padding:14px;border-radius:10px}
-.stat strong{display:block;font-size:22px}
-.item{border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
-.badge{background:#eee;padding:5px 8px;border-radius:7px}
-.small{text-align:center;color:#777;font-size:12px}
+.tag{font-size:12px;padding:5px 9px;border-radius:20px;background:#fff0cf;color:#815b00}
+footer{text-align:center;color:#8390a3;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
 <header>
-<h2>PROBASHI REMITTANCE</h2>
-<p>Professional Demo Platform</p>
+<div class="brand">✦ PROBASHI REMITTANCE</div>
+<p>নিরাপদ প্রবাসী সেবা • Customer & Admin Portal</p>
 </header>
-<div class="container">
-
-<section id="auth" class="card">
-<h3>Customer Account</h3>
-<input id="name" placeholder="আপনার নাম">
-<input id="phone" placeholder="ফোন নম্বর">
-<input id="pin" type="password" maxlength="6" placeholder="৬ সংখ্যার PIN">
-<button onclick="register()">Registration</button>
-<button class="secondary" onclick="login()">Login</button>
-<hr>
-<button class="secondary" onclick="showAdminLogin()">Admin Login</button>
+<main>
+<section id="home">
+<div class="card">
+<h2>স্বাগতম</h2>
+<p class="small">আপনার অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট খুলুন।</p>
+<button onclick="show('login')">Customer Login</button>
+<button class="secondary" onclick="show('register')">নতুন Customer Registration</button>
+<button class="gold" onclick="show('adminLogin')">Admin Login</button>
+</div>
 </section>
 
-<section id="dashboard" class="hidden">
+<section id="register" class="hidden">
 <div class="card">
-<h3 id="welcome"></h3>
-<button class="secondary" onclick="profile()">My Profile</button>
+<h2>নতুন অ্যাকাউন্ট খুলুন</h2>
+<input id="rname" placeholder="আপনার নাম">
+<input id="rphone" placeholder="মোবাইল নম্বর">
+<input id="rpin" type="password" placeholder="৪-৬ সংখ্যার PIN">
+<button onclick="register()">Registration করুন</button>
+<button class="secondary" onclick="show('home')">ফিরে যান</button>
 </div>
-<div class="card">
-<h3>Send Money Demo</h3>
-<input id="receiver" placeholder="Receiver phone">
-<input id="amount" type="number" placeholder="Amount BDT">
-<select id="method">
-<option>Bank Transfer</option>
-<option>Mobile Banking</option>
-</select>
-<button onclick="sendMoney()">Submit Demo Transaction</button>
-</div>
-<div class="card">
-<h3>My Transactions</h3>
-<div id="myHistory"></div>
-</div>
-<button class="danger" onclick="logout()">Logout</button>
 </section>
 
-<section id="adminLogin" class="card hidden">
-<h3>Admin Login</h3>
-<input id="adminUser" placeholder="Username">
-<input id="adminPass" type="password" placeholder="Password">
-<button onclick="adminLogin()">Login</button>
-<button class="secondary" onclick="backAuth()">Back</button>
+<section id="login" class="hidden">
+<div class="card">
+<h2>Customer Login</h2>
+<input id="lphone" placeholder="মোবাইল নম্বর">
+<input id="lpin" type="password" placeholder="PIN">
+<button onclick="login()">Login</button>
+<button class="secondary" onclick="show('home')">ফিরে যান</button>
+</div>
+</section>
+
+<section id="adminLogin" class="hidden">
+<div class="card">
+<h2>Admin Login</h2>
+<input id="aname" placeholder="Admin Username">
+<input id="apass" type="password" placeholder="Password">
+<button class="gold" onclick="adminLogin()">Admin প্রবেশ</button>
+<button class="secondary" onclick="show('home')">ফিরে যান</button>
 <p class="small">Demo: admin / 123456</p>
+</div>
 </section>
 
-<section id="adminPanel" class="hidden">
+<section id="customer" class="hidden">
 <div class="card">
-<h3>Admin Dashboard</h3>
-<div class="stats">
-<div class="stat">Customers<strong id="customers">0</strong></div>
-<div class="stat">Transactions<strong id="transactions">0</strong></div>
-<div class="stat">Pending<strong id="pending">0</strong></div>
-<div class="stat">Total BDT<strong id="total">0</strong></div>
+<h2>Customer Dashboard</h2>
+<p id="welcome"></p>
+<div class="stat">আপনার অ্যাকাউন্ট <strong>সক্রিয়</strong><span class="small">এটি একটি ডেমো অ্যাপ</span></div>
+<h2>টাকা পাঠানোর অনুরোধ</h2>
+<input id="receiver" placeholder="প্রাপকের নাম">
+<input id="rnumber" placeholder="প্রাপকের মোবাইল নম্বর">
+<input id="amount" type="number" placeholder="টাকার পরিমাণ">
+<button onclick="sendMoney()">Send Money Request</button>
 </div>
+<div class="card">
+<h2>Transaction History</h2>
+<div id="myTransactions"></div>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
+</section>
 
+<section id="admin" class="hidden">
 <div class="card">
-<h3>Customer Management</h3>
-<input id="searchCustomer" placeholder="Search customer by name or phone" oninput="renderAdmin()">
-<div id="customerList"></div>
+<h2>Admin Dashboard</h2>
+<div class="grid">
+<div class="stat">মোট Customer<strong id="totalUsers">0</strong></div>
+<div class="stat">মোট Request<strong id="totalTx">0</strong></div>
 </div>
-
+</div>
 <div class="card">
-<h3>Transaction Management</h3>
-<select id="filterStatus" onchange="renderAdmin()">
-<option value="All">All Transactions</option>
-<option>Pending</option>
-<option>Approved</option>
-<option>Rejected</option>
+<h2>Customer Management</h2>
+<input id="searchUser" placeholder="নাম বা ফোন দিয়ে খুঁজুন" oninput="renderAdmin()">
+<div id="usersList"></div>
+</div>
+<div class="card">
+<h2>Transaction Management</h2>
+<select id="txFilter" onchange="renderAdmin()">
+<option value="all">সব Transaction</option>
+<option value="Pending">Pending</option>
+<option value="Approved">Approved</option>
+<option value="Rejected">Rejected</option>
 </select>
-<input id="searchTx" placeholder="Search transaction or phone" oninput="renderAdmin()">
 <div id="txList"></div>
+<button class="gold" onclick="downloadCSV()">Download CSV Report</button>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
-<button onclick="exportReport()" class="secondary">Download Transaction Report CSV</button>
-<button onclick="renderAdmin()" class="secondary">Refresh</button>
-<button class="danger" onclick="logout()">Admin Logout</button>
 </section>
-
-<p class="small">PROBASHI REMITTANCE © 2026 | Demo Only</p>
-</div>
+</main>
+<footer>PROBASHI REMITTANCE • Demo Version</footer>
 
 <script>
-const users=()=>JSON.parse(localStorage.getItem("pro_users")||"[]");
-const txs=()=>JSON.parse(localStorage.getItem("pro_txs")||"[]");
-const saveUsers=x=>localStorage.setItem("pro_users",JSON.stringify(x));
-const saveTx=x=>localStorage.setItem("pro_txs",JSON.stringify(x));
-const $=id=>document.getElementById(id);
+const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let users=get('pro_users'),txs=get('pro_txs'),current=null;
 
-function hideAll(){
-["auth","dashboard","adminLogin","adminPanel"].forEach(id=>$(id).classList.add("hidden"));
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
 }
 function register(){
-let n=$("name").value.trim(),p=$("phone").value.trim(),pin=$("pin").value;
-if(!n||!p||!/^\d{6}$/.test(pin)){alert("সব তথ্য দিন");return}
-let u=users();
-if(u.some(x=>x.phone===p)){alert("Phone already registered");return}
-u.push({name:n,phone:p,pin,status:"Active",created:new Date().toLocaleString()});
-saveUsers(u);openCustomer(p);
+let name=rname.value.trim(),phone=rphone.value.trim(),pin=rpin.value.trim();
+if(!name||!phone||pin.length<4){alert('সব তথ্য দিন। PIN কমপক্ষে ৪ সংখ্যা হতে হবে।');return}
+if(users.some(u=>u.phone===phone)){alert('এই নম্বরে অ্যাকাউন্ট আছে।');return}
+users.push({name,phone,pin,active:true});
+put('pro_users',users);alert('Registration সফল হয়েছে।');show('login');
 }
 function login(){
-let p=$("phone").value.trim(),pin=$("pin").value;
-let u=users().find(x=>x.phone===p&&x.pin===pin);
-if(!u){alert("Login failed");return}
-if(u.status!=="Active"){alert("Account inactive");return}
-openCustomer(p);
+let phone=lphone.value.trim(),pin=lpin.value.trim();
+let u=users.find(x=>x.phone===phone&&x.pin===pin&&x.active!==false);
+if(!u){alert('ফোন বা PIN ভুল, অথবা অ্যাকাউন্ট বন্ধ।');return}
+current=u;welcome.innerText='স্বাগতম, '+u.name;renderCustomer();show('customer');
 }
-function openCustomer(p){
-localStorage.setItem("pro_session",p);
-hideAll();$("dashboard").classList.remove("hidden");
-$("welcome").innerText="Welcome, "+users().find(x=>x.phone===p).name;
-renderMyTx();
-}
-function profile(){
-let u=users().find(x=>x.phone===localStorage.getItem("pro_session"));
-alert("Name: "+u.name+"\nPhone: "+u.phone+"\nStatus: "+u.status+"\nJoined: "+u.created);
+function adminLogin(){
+if(aname.value==='admin'&&apass.value==='123456'){renderAdmin();show('admin')}
+else alert('Admin তথ্য ভুল।');
 }
 function sendMoney(){
-let r=$("receiver").value.trim(),a=Number($("amount").value);
-if(!r||!Number.isFinite(a)||a<=0){alert("Valid details required");return}
-let t=txs();
-t.unshift({id:"PR"+Date.now(),sender:localStorage.getItem("pro_session"),receiver:r,amount:a,method:$("method").value,status:"Pending",date:new Date().toLocaleString()});
-saveTx(t);$("receiver").value="";$("amount").value="";
-renderMyTx();alert("Demo transaction submitted");
+let receiverName=receiver.value.trim(),number=rnumber.value.trim(),amount=Number(document.getElementById('amount').value);
+if(!receiverName||!number||amount<=0){alert('সঠিক তথ্য দিন।');return}
+txs.push({id:Date.now(),phone:current.phone,name:current.name,receiver:receiverName,number,amount,status:'Pending',date:new Date().toLocaleString()});
+put('pro_txs',txs);receiver.value='';rnumber.value='';document.getElementById('amount').value='';
+alert('Request জমা হয়েছে: Pending');renderCustomer();
 }
-function renderMyTx(){
-let list=txs().filter(t=>t.sender===localStorage.getItem("pro_session"));
-$("myHistory").innerHTML=list.length?list.map(t=>`<div class="item">৳ ${t.amount}<br>To: ${esc(t.receiver)}<br><span class="badge">${t.status}</span></div>`).join(""):"No transactions";
-}
-function showAdminLogin(){hideAll();$("adminLogin").classList.remove("hidden")}
-function backAuth(){hideAll();$("auth").classList.remove("hidden")}
-function adminLogin(){
-if($("adminUser").value!=="admin"||$("adminPass").value!=="123456"){alert("Wrong login");return}
-localStorage.setItem("pro_admin","yes");hideAll();$("adminPanel").classList.remove("hidden");renderAdmin();
+function renderCustomer(){
+myTransactions.innerHTML='';
+txs.filter(t=>t.phone===current.phone).slice().reverse().forEach(t=>{
+myTransactions.innerHTML+=`<div class="item">প্রাপক: ${t.receiver}<br>পরিমাণ: ${t.amount}<br>Status: <span class="tag">${t.status}</span><br><span class="small">${t.date}</span></div>`;
+});
+if(!myTransactions.innerHTML)myTransactions.innerHTML='<p class="small">এখনো কোনো Transaction নেই।</p>';
 }
 function renderAdmin(){
-let u=users(),t=txs();
-$("customers").innerText=u.length;
-$("transactions").innerText=t.length;
-$("pending").innerText=t.filter(x=>x.status==="Pending").length;
-$("total").innerText=t.reduce((s,x)=>s+x.amount,0).toLocaleString();
-let q=$("searchCustomer").value.toLowerCase();
-$("customerList").innerHTML=u.filter(x=>(x.name+" "+x.phone).toLowerCase().includes(q)).map(x=>`
-<div class="item"><b>${esc(x.name)}</b><br>${esc(x.phone)}<br>Status: ${x.status}
-<button onclick="toggleUser('${esc(x.phone)}')">${x.status==="Active"?"Deactivate":"Activate"}</button></div>`).join("")||"No customers";
-let status=$("filterStatus").value;
-let search=$("searchTx").value.toLowerCase();
-$("txList").innerHTML=t.filter(x=>(status==="All"||x.status===status)&&(x.id+" "+x.sender+" "+x.receiver).toLowerCase().includes(search)).map(x=>`
-<div class="item"><b>${esc(x.id)}</b><br>Sender: ${esc(x.sender)}<br>Receiver: ${esc(x.receiver)}<br>৳ ${x.amount}<br>${x.status}
-${x.status==="Pending"?`<button onclick="changeTx('${x.id}','Approved')">Approve</button><button class="danger" onclick="changeTx('${x.id}','Rejected')">Reject</button>`:""}</div>`).join("")||"No transactions";
+users=get('pro_users');txs=get('pro_txs');
+totalUsers.innerText=users.length;totalTx.innerText=txs.length;
+let q=(searchUser.value||'').toLowerCase();
+usersList.innerHTML=users.filter(u=>(u.name+u.phone).toLowerCase().includes(q)).map(u=>
+`<div class="item"><b>${u.name}</b><br>${u.phone}<br>Status: ${u.active===false?'বন্ধ':'সক্রিয়'}<button class="secondary" onclick="toggleUser('${u.phone}')">${u.active===false?'Activate':'Deactivate'}</button></div>`).join('')||'কোনো Customer নেই';
+let f=txFilter.value;
+txList.innerHTML=txs.filter(t=>f==='all'||t.status===f).slice().reverse().map(t=>
+`<div class="item"><b>${t.name}</b> → ${t.receiver}<br>ফোন: ${t.phone}<br>প্রাপকের ফোন: ${t.number}<br>পরিমাণ: ${t.amount}<br>Status: <span class="tag">${t.status}</span><br><span class="small">${t.date}</span>${t.status==='Pending'?`<button class="gold" onclick="changeTx(${t.id},'Approved')">Approve</button><button onclick="changeTx(${t.id},'Rejected')">Reject</button>`:''}</div>`).join('')||'কোনো Transaction নেই';
 }
 function toggleUser(phone){
-let u=users(),x=u.find(a=>a.phone===phone);
-if(x){x.status=x.status==="Active"?"Inactive":"Active";saveUsers(u);renderAdmin()}
+users=get('pro_users');let u=users.find(x=>x.phone===phone);u.active=u.active===false?true:false;put('pro_users',users);renderAdmin();
 }
-function changeTx(id,s){
-let t=txs(),x=t.find(a=>a.id===id);
-if(x&&x.status==="Pending"){x.status=s;saveTx(t);renderAdmin()}
+function changeTx(id,status){
+txs=get('pro_txs');let t=txs.find(x=>x.id===id);if(t)t.status=status;put('pro_txs',txs);renderAdmin();
 }
-function exportReport(){
-let rows=[["ID","Sender","Receiver","Amount","Method","Status","Date"],...txs().map(x=>[x.id,x.sender,x.receiver,x.amount,x.method,x.status,x.date])];
-let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
-let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
-let url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download="probashi-report.csv";a.click();URL.revokeObjectURL(url);
+function downloadCSV(){
+let rows=[['Customer','Phone','Receiver','Receiver Phone','Amount','Status','Date'],...txs.map(t=>[t.name,t.phone,t.receiver,t.number,t.amount,t.status,t.date])];
+let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='transactions.csv';a.click();URL.revokeObjectURL(a.href);
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function logout(){
-localStorage.removeItem("pro_session");localStorage.removeItem("pro_admin");hideAll();$("auth").classList.remove("hidden");
-}
+function logout(){current=null;show('home')}
 </script>
 </body>
 </html>
