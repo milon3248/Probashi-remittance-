@@ -97,7 +97,14 @@ footer{text-align:center;color:#8390a3;font-size:12px;padding:20px}
 <section id="admin" class="hidden">
 <div class="card">
 <h2>Admin Dashboard</h2>
-<div class="grid">
+<div class="card">
+<h2>Exchange Rate Management</h2>
+<p id="rateInfo">Exchange Rate Loading...</p>
+<input id="newRate" type="number" placeholder="১ EGP কত BDT">
+<input id="newCharge" type="number" placeholder="Service Charge (%)">
+<button class="gold" onclick="updateRate()">Update Rate</button>
+</div>
+ <div class="grid">
 <div class="stat">মোট Customer<strong id="totalUsers">0</strong></div>
 <div class="stat">মোট Request<strong id="totalTx">0</strong></div>
 </div>
