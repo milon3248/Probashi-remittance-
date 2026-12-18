@@ -181,6 +181,17 @@ txs.push({id:Date.now(),phone:current.phone,name:current.name,receiver:receiverN
 put('pro_txs',txs);receiver.value='';rnumber.value='';document.getElementById('amount').value='';
 alert('Request জমা হয়েছে: Pending');renderCustomer();
 }
+ function login(){
+let phone=document.getElementById('lphone').value.trim();
+let pin=document.getElementById('lpin').value.trim();
+let users=JSON.parse(localStorage.getItem('pro_users')||'[]');
+let u=users.find(x=>x.phone===phone&&x.pin===pin&&x.active!==false);
+if(!u){alert('ফোন বা PIN ভুল');return;}
+current=u;
+document.getElementById('welcome').innerText='স্বাগতম, '+u.name;
+renderCustomer();
+show('customer');
+}
 function renderCustomer(){
 myTransactions.innerHTML='';
 txs.filter(t=>t.phone===current.phone).slice().reverse().forEach(t=>{
