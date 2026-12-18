@@ -1,46 +1,172 @@
 
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PROBASHI REMITTANCE</title>
 <style>
-body{font-family:sans-serif;background:#edf2f7;margin:0;padding:20px}
-.card{max-width:400px;margin:30px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 3px 15px #ccc}
-h2{text-align:center;color:#12345a}
-p{text-align:center;color:#1769aa}
-input{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:9px;font-size:16px}
-button{width:100%;padding:14px;background:#12345a;color:white;border:0;border-radius:9px;font-size:16px;margin-top:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#073b35;color:white;padding:23px 15px;text-align:center}
+header h2{margin:0;font-size:23px}
+header p{margin:8px 0 0;font-size:13px}
+.container{max-width:480px;margin:20px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 3px 15px #0001;margin-bottom:17px}
+h3{margin-top:0;color:#08745d}
+input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#08745d;color:white;font-size:16px;font-weight:bold;margin-top:10px}
+button.secondary{background:#e5f3ee;color:#08745d}
+.small{text-align:center;color:#64748b;font-size:12px}
+.hidden{display:none}
+.balance{background:#08745d;color:white;padding:20px;border-radius:13px}
+.balance h1{margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:8px}
+.row button{flex:1}
+.history{border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 </style>
 </head>
 <body>
-<div class="card">
+<header>
 <h2>PROBASHI REMITTANCE</h2>
-<p>প্রবাস থেকে প্রিয়জনের কাছে</p>
-<h3>কাস্টমার রেজিস্ট্রেশন</h3>
-<input id="phone" type="tel" placeholder="বাংলাদেশি মোবাইল নম্বর">
-<button onclick="register()">রেজিস্ট্রেশন করুন</button>
-<p id="msg"></p>
-<hr>
-<h3>লগইন</h3>
-<input id="login" type="tel" placeholder="আপনার মোবাইল নম্বর">
-<button onclick="loginUser()">লগইন করুন</button>
-<p id="loginmsg"></p>
+<p id="tagline">প্রবাসীদের বিশ্বস্ত রেমিট্যান্স ডেমো</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="auth">
+<div class="row">
+<button onclick="setLang('bn')">বাংলা</button>
+<button class="secondary" onclick="setLang('en')">English</button>
 </div>
+<h3 id="welcome">স্বাগতম</h3>
+<p id="authtext">ফোন নম্বর দিয়ে অ্যাকাউন্ট তৈরি করুন</p>
+<input id="name" placeholder="আপনার নাম">
+<input id="phone" type="tel" placeholder="ফোন নম্বর">
+<input id="pin" type="password" maxlength="6" placeholder="৬ সংখ্যার PIN">
+<button onclick="register()" id="regbtn">রেজিস্ট্রেশন</button>
+<button class="secondary" onclick="login()" id="loginbtn">লগইন</button>
+<p class="small" id="notice">এটি একটি পরীক্ষামূলক ডেমো অ্যাপ।</p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h3 id="hello">স্বাগতম!</h3>
+<div class="balance">
+<span id="baltext">ডেমো ব্যালেন্স</span>
+<h1>৳ ৫০,০০০</h1>
+<small>Demo balance only</small>
+</div>
+</div>
+
+<div class="card">
+<h3 id="sendtitle">টাকা পাঠানোর ডেমো</h3>
+<input id="receiver" placeholder="প্রাপকের ফোন নম্বর">
+<input id="amount" type="number" placeholder="টাকার পরিমাণ (BDT)">
+<select id="method">
+<option value="Bank">Bank Transfer</option>
+<option value="Mobile Banking">Mobile Banking</option>
+</select>
+<button onclick="sendMoney()" id="sendbtn">ডেমো টাকা পাঠান</button>
+</div>
+
+<div class="card">
+<h3 id="historytitle">লেনদেনের ইতিহাস</h3>
+<div id="history"><p class="small">এখনো কোনো লেনদেন নেই।</p></div>
+</div>
+<button onclick="logout()" class="secondary" id="logoutbtn">লগআউট</button>
+</div>
+</div>
+
+<footer>PROBASHI REMITTANCE © 2026<br>Demo application – No real money transfer</footer>
+
 <script>
+let lang="bn";
+let transactions=JSON.parse(localStorage.getItem("transactions")||"[]");
+
+function setLang(l){
+lang=l;
+document.getElementById("welcome").innerText=l==="bn"?"স্বাগতম":"Welcome";
+document.getElementById("tagline").innerText=l==="bn"?"প্রবাসীদের বিশ্বস্ত রেমিট্যান্স ডেমো":"Trusted Remittance Demo";
+document.getElementById("authtext").innerText=l==="bn"?"ফোন নম্বর দিয়ে অ্যাকাউন্ট তৈরি করুন":"Create your account with phone";
+document.getElementById("name").placeholder=l==="bn"?"আপনার নাম":"Your name";
+document.getElementById("phone").placeholder=l==="bn"?"ফোন নম্বর":"Phone number";
+document.getElementById("pin").placeholder=l==="bn"?"৬ সংখ্যার PIN":"6 digit PIN";
+document.getElementById("regbtn").innerText=l==="bn"?"রেজিস্ট্রেশন":"Register";
+document.getElementById("loginbtn").innerText=l==="bn"?"লগইন":"Login";
+document.getElementById("notice").innerText=l==="bn"?"এটি একটি পরীক্ষামূলক ডেমো অ্যাপ।":"This is a test demo application.";
+document.getElementById("baltext").innerText=l==="bn"?"ডেমো ব্যালেন্স":"Demo Balance";
+document.getElementById("sendtitle").innerText=l==="bn"?"টাকা পাঠানোর ডেমো":"Send Money Demo";
+document.getElementById("receiver").placeholder=l==="bn"?"প্রাপকের ফোন নম্বর":"Receiver phone";
+document.getElementById("amount").placeholder=l==="bn"?"টাকার পরিমাণ (BDT)":"Amount (BDT)";
+document.getElementById("sendbtn").innerText=l==="bn"?"ডেমো টাকা পাঠান":"Send Demo Money";
+document.getElementById("historytitle").innerText=l==="bn"?"লেনদেনের ইতিহাস":"Transaction History";
+document.getElementById("logoutbtn").innerText=l==="bn"?"লগআউট":"Logout";
+}
+
 function register(){
-let p=document.getElementById('phone').value.trim();
-if(!/^01[3-9][0-9]{8}$/.test(p)){
-document.getElementById('msg').innerText='সঠিক বাংলাদেশি মোবাইল নম্বর দিন';
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let pin=document.getElementById("pin").value;
+if(!name||!phone||!/^\d{6}$/.test(pin)){
+alert("নাম, ফোন নম্বর ও ৬ সংখ্যার PIN দিন");
 return;
 }
-document.getElementById('msg').innerText='ডেমো রেজিস্ট্রেশন সফল!';
+let user={name,phone,pin};
+localStorage.setItem("user",JSON.stringify(user));
+alert("Registration successful!");
+showDashboard(user);
 }
-function loginUser(){
-let p=document.getElementById('login').value.trim();
-document.getElementById('loginmsg').innerText=p?'ডেমো লগইন সফল!':'মোবাইল নম্বর দিন';
+
+function login(){
+let user=JSON.parse(localStorage.getItem("user")||"null");
+let phone=document.getElementById("phone").value.trim();
+let pin=document.getElementById("pin").value;
+if(!user||user.phone!==phone||user.pin!==pin){
+alert("ফোন নম্বর অথবা PIN সঠিক নয়");
+return;
+}
+showDashboard(user);
+}
+
+function showDashboard(user){
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("hello").innerText=(lang==="bn"?"স্বাগতম, ":"Welcome, ")+user.name;
+showHistory();
+}
+
+function sendMoney(){
+let receiver=document.getElementById("receiver").value.trim();
+let amount=Number(document.getElementById("amount").value);
+let method=document.getElementById("method").value;
+if(!receiver||!Number.isFinite(amount)||amount<=0){
+alert("সঠিক ফোন নম্বর ও টাকার পরিমাণ দিন");
+return;
+}
+transactions.unshift({receiver,amount,method,date:new Date().toLocaleString()});
+localStorage.setItem("transactions",JSON.stringify(transactions));
+document.getElementById("receiver").value="";
+document.getElementById("amount").value="";
+showHistory();
+alert("Demo transaction saved successfully!");
+}
+
+function showHistory(){
+let box=document.getElementById("history");
+if(!transactions.length){
+box.innerHTML="<p class='small'>No transactions yet</p>";
+return;
+}
+box.innerHTML=transactions.map(t=>
+`<div class="history"><b>৳ ${t.amount}</b><br>To: ${t.receiver}<br>${t.method}<br><small>${t.date}</small></div>`
+).join("");
+}
+
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
 }
 </script>
 </body>
