@@ -185,6 +185,37 @@ let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='transactions.csv';a.click();URL.revokeObjectURL(a.href);
 }
 function logout(){current=null;show('home')}
+// Exchange Rate Management
+if(!localStorage.getItem('pro_rate')){
+ localStorage.setItem('pro_rate','7');
+}
+if(!localStorage.getItem('pro_charge')){
+ localStorage.setItem('pro_charge','2');
+}
+function updateRate(){
+ let rate=Number(document.getElementById('newRate').value);
+ let charge=Number(document.getElementById('newCharge').value);
+ if(rate<=0 || charge<0 || !Number.isFinite(rate+charge)){
+  alert('সঠিক Rate ও Charge দিন');return;
+ }
+ localStorage.setItem('pro_rate',rate);
+ localStorage.setItem('pro_charge',charge);
+ alert('Exchange Rate ও Service Charge আপডেট হয়েছে');
+ showRate();
+}
+function showRate(){
+ let r=Number(localStorage.getItem('pro_rate'));
+ let c=Number(localStorage.getItem('pro_charge'));
+ let box=document.getElementById('rateInfo');
+ if(box) box.innerHTML='১ EGP = '+r+' BDT<br>Service Charge = '+c+'%';
+}
+function calculateBDT(){
+ let egp=Number(document.getElementById('sendEGP').value);
+ let r=Number(localStorage.getItem('pro_rate'));
+ let c=Number(localStorage.getItem('pro_charge'));
+ document.getElementById('receiveBDT').innerText=
+ egp>0?(egp*r*(1-c/100)).toFixed(2)+' BDT':'0 BDT';
+}
 </script>
 </body>
 </html>
