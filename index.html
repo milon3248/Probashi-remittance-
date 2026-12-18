@@ -81,7 +81,14 @@ footer{text-align:center;color:#8390a3;font-size:12px;padding:20px}
 <h2>Customer Dashboard</h2>
 <p id="welcome"></p>
 <div class="stat">আপনার অ্যাকাউন্ট <strong>সক্রিয়</strong><span class="small">এটি একটি ডেমো অ্যাপ</span></div>
-<h2>টাকা পাঠানোর অনুরোধ</h2>
+<div class="card">
+<h2>🇪🇬 টাকা থেকে 🇧🇩 টাকা হিসাব</h2>
+<p id="rateInfo">Exchange Rate দেখুন Admin Dashboard-এ</p>
+<input id="sendEGP" type="number" placeholder="কত EGP পাঠাবেন?" oninput="calculateBDT()">
+<p>বাংলাদেশে প্রাপক পাবেন:</p>
+<h2 id="receiveBDT">0 BDT</h2>
+</div>
+ <h2>টাকা পাঠানোর অনুরোধ</h2>
 <input id="receiver" placeholder="প্রাপকের নাম">
 <input id="rnumber" placeholder="প্রাপকের মোবাইল নম্বর">
 <input id="amount" type="number" placeholder="টাকার পরিমাণ">
