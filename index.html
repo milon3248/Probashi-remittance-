@@ -4,254 +4,607 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
 <title>PROBASHI REMITTANCE</title>
 <style>
+:root{
+ --navy:#102b46;
+ --blue:#174b70;
+ --green:#10a878;
+ --gold:#e6b94f;
+ --bg:#f3f7f9;
+ --white:#fff;
+ --muted:#8190a2;
+ --red:#dc5151;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;font-family:Arial,sans-serif;color:#17243b}
-header{background:linear-gradient(135deg,#071b3b,#123d70);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
-.brand{font-size:21px;font-weight:bold;color:#f4c75e}
-header p{color:#d5e2f3;font-size:13px}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;padding:19px;border-radius:17px;margin:14px 0;box-shadow:0 5px 20px #14294a12}
-h2{font-size:19px;margin-top:5px}
-input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #dce3ed;font-size:15px}
-button{background:#123d70;color:white;border:0;font-weight:bold;cursor:pointer}
-.gold{background:#d9a932;color:#102344}
-.secondary{background:#eaf0f8;color:#123d70}
-.small{font-size:12px;color:#6c7a90}
-.stat{background:#102e56;color:white;padding:16px;border-radius:13px}
-.stat strong{display:block;font-size:23px;color:#f4c75e;margin-top:7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{padding:12px;background:#f5f7fb;border-radius:10px;margin:8px 0;font-size:14px}
-.hidden{display:none}
-.tag{font-size:12px;padding:5px 9px;border-radius:20px;background:#fff0cf;color:#815b00}
-footer{text-align:center;color:#8390a3;font-size:12px;padding:20px}
+body{
+ margin:0;background:var(--bg);color:#203348;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+header{
+ background:linear-gradient(130deg,#102b46,#1a5276);
+ color:white;padding:24px 18px 32px;
+ border-radius:0 0 28px 28px;
+ box-shadow:0 8px 25px #102b4620;
+}
+.header-inner{max-width:720px;margin:auto}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--gold)}
+header p{font-size:12px;color:#cbdce8;margin-bottom:0}
+main{max-width:720px;margin:auto;padding:16px}
+.card{
+ background:white;padding:20px;border-radius:19px;
+ margin:14px 0;box-shadow:0 5px 22px #193d5510;
+ border:1px solid #edf1f5;
+}
+h2{font-size:19px;margin:4px 0 15px;color:var(--navy)}
+h3{font-size:15px;color:var(--navy)}
+p{line-height:1.6}
+.small{font-size:12px;color:var(--muted)}
+label{font-size:13px;font-weight:600;display:block;margin-top:12px}
+input,select{
+ width:100%;padding:14px;margin:7px 0;
+ border:1px solid #dfe7ed;border-radius:11px;
+ font-size:15px;background:#fbfcfe;outline:none;
+}
+input:focus,select:focus{border-color:var(--green)}
+button{
+ width:100%;padding:14px;margin:7px 0;
+ border:0;border-radius:11px;
+ background:var(--green);color:white;
+ font-size:15px;font-weight:700;cursor:pointer;
+}
+button:active{transform:scale(.99)}
+.gold{background:var(--gold);color:#27384b}
+.secondary{background:#edf3f7;color:var(--navy)}
+.danger{background:#fff0f0;color:var(--red)}
+.hidden{display:none!important}
+.hero{
+ background:linear-gradient(135deg,#102b46,#176b68);
+ color:white;padding:23px;border-radius:18px;
+}
+.hero .small{color:#d0e8e5}
+.hero strong{display:block;font-size:25px;color:#f5d477;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{
+ background:#f0f7f5;padding:16px;border-radius:14px;
+ color:#526879;font-size:13px;
+}
+.stat strong{display:block;font-size:23px;color:var(--green);margin-top:8px}
+.item{
+ padding:14px;background:#f6f8fa;
+ border:1px solid #edf0f3;border-radius:12px;
+ margin:10px 0;font-size:13px;line-height:1.8;
+ overflow-wrap:anywhere;
+}
+.tag{
+ display:inline-block;padding:5px 10px;
+ border-radius:20px;background:#fff1cf;color:#906500;
+ font-size:11px;font-weight:bold;
+}
+.tag.Approved{background:#dff7ed;color:#087b51}
+.tag.Rejected{background:#ffe6e6;color:#bd3c3c}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+.rate{
+ padding:17px;background:#eff8f5;
+ border-radius:13px;color:#176b55;
+ margin:12px 0;
+}
+.rate strong{font-size:23px;display:block;margin-top:6px}
+footer{text-align:center;color:#91a0ad;font-size:11px;padding:25px}
+.logo-icon{
+ display:inline-grid;place-items:center;
+ width:35px;height:35px;border-radius:11px;
+ background:#e5b84c;color:#102b46;margin-right:8px;
+}
+@media(max-width:400px){
+ main{padding:10px}
+ .card{padding:16px}
+ .brand{font-size:18px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="brand">✦ PROBASHI REMITTANCE</div>
-<p>নিরাপদ প্রবাসী সেবা • Customer & Admin Portal</p>
+ <div class="header-inner">
+  <div class="brand"><span>✦</span> PROBASHI REMITTANCE</div>
+  <p>নিরাপদ প্রবাসী সেবা • Customer & Admin Portal</p>
+ </div>
 </header>
+
 <main>
+
+<!-- HOME -->
 <section id="home">
-<div class="card">
-<h2>স্বাগতম</h2>
-<p class="small">আপনার অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট খুলুন।</p>
-<button onclick="show('login')">Customer Login</button>
-<button class="secondary" onclick="show('register')">নতুন Customer Registration</button>
-<button class="gold" onclick="show('adminLogin')">Admin Login</button>
-</div>
-</section>
-
-<section id="register" class="hidden">
-<div class="card">
-<h2>নতুন অ্যাকাউন্ট খুলুন</h2>
-<input id="rname" placeholder="আপনার নাম">
-<input id="rphone" placeholder="মোবাইল নম্বর">
-<input id="rpin" type="password" placeholder="৪-৬ সংখ্যার PIN">
-<button onclick="register()">Registration করুন</button>
-<button class="secondary" onclick="show('home')">ফিরে যান</button>
-</div>
-</section>
-
-<section id="login" class="hidden">
-<div class="card">
-<h2>Customer Login</h2>
-<input id="lphone" placeholder="মোবাইল নম্বর">
-<input id="lpin" type="password" placeholder="PIN">
-<button onclick="login()">Login</button>
-<button class="secondary" onclick="show('home')">ফিরে যান</button>
-</div>
-</section>
-
-<section id="adminLogin" class="hidden">
-<div class="card">
-<h2>Admin Login</h2>
-<input id="aname" placeholder="Admin Username">
-<input id="apass" type="password" placeholder="Password">
-<button class="gold" onclick="adminLogin()">Admin প্রবেশ</button>
-<button class="secondary" onclick="show('home')">ফিরে যান</button>
-<p class="small">Demo: admin / 123456</p>
-</div>
-</section>
-
-<section id="customer" class="hidden">
-<div class="card">
-<h2>Customer Dashboard</h2>
-<p id="welcome"></p>
-<div class="stat">আপনার অ্যাকাউন্ট <strong>সক্রিয়</strong><span class="small">এটি একটি ডেমো অ্যাপ</span></div>
-<div class="card">
-<h2>🇪🇬 টাকা থেকে 🇧🇩 টাকা হিসাব</h2>
-<p id="rateInfo">Exchange Rate দেখুন Admin Dashboard-এ</p>
-<input id="sendEGP" type="number" placeholder="কত EGP পাঠাবেন?" oninput="calculateBDT()">
-<p>বাংলাদেশে প্রাপক পাবেন:</p>
-<h2 id="receiveBDT">0 BDT</h2>
-</div>
- <h2>টাকা পাঠানোর অনুরোধ</h2>
-<input id="receiver" placeholder="প্রাপকের নাম">
-<input id="rnumber" placeholder="প্রাপকের মোবাইল নম্বর">
-<input id="amount" type="number" placeholder="টাকার পরিমাণ">
-<button onclick="sendMoney()">Send Money Request</button>
-</div>
-<div class="card">
-<h2>Transaction History</h2>
-<div id="myTransactions"></div>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-</section>
-
-<section id="admin" class="hidden">
-<div class="card">
-<h2>Admin Dashboard</h2>
-<div class="card">
-<h2>Exchange Rate Management</h2>
-<p id="rateInfo">Exchange Rate Loading...</p>
-<input id="newRate" type="number" placeholder="১ EGP কত BDT">
-<input id="newCharge" type="number" placeholder="Service Charge (%)">
-<button class="gold" onclick="updateRate()">Update Rate</button>
-</div>
  <div class="card">
-<h2>Exchange Rate Management</h2>
-<p id="rateInfo">Exchange Rate Loading...</p>
-<input id="newRate" type="number" placeholder="১ EGP কত BDT">
-<input id="newCharge" type="number" placeholder="Service Charge (%)">
-<button class="gold" onclick="updateRate()">Update Rate</button>
-</div>
- <div class="grid">
-<div class="stat">মোট Customer<strong id="totalUsers">0</strong></div>
-<div class="stat">মোট Request<strong id="totalTx">0</strong></div>
-</div>
- <div class="grid">
-<div class="stat">মোট Customer<strong id="totalUsers">0</strong></div>
-<div class="stat">মোট Request<strong id="totalTx">0</strong></div>
-</div>
-</div>
-<div class="card">
-<h2>Customer Management</h2>
-<input id="searchUser" placeholder="নাম বা ফোন দিয়ে খুঁজুন" oninput="renderAdmin()">
-<div id="usersList"></div>
-</div>
-<div class="card">
-<h2>Transaction Management</h2>
-<select id="txFilter" onchange="renderAdmin()">
-<option value="all">সব Transaction</option>
-<option value="Pending">Pending</option>
-<option value="Approved">Approved</option>
-<option value="Rejected">Rejected</option>
-</select>
-<div id="txList"></div>
-<button class="gold" onclick="downloadCSV()">Download CSV Report</button>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
+  <div class="hero">
+   <div class="small">WELCOME TO</div>
+   <h2 style="color:white;font-size:23px">প্রবাসীর আস্থা, পরিবারের হাসি</h2>
+   <p class="small">Egypt থেকে Bangladesh — Remittance Demo Portal</p>
+   <strong>🇪🇬 → 🇧🇩</strong>
+   <div class="small">সহজ হিসাব • সুন্দর অভিজ্ঞতা</div>
+  </div>
+  <h2 style="margin-top:24px">আপনার অ্যাকাউন্ট</h2>
+  <p class="small">অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+  <button onclick="show('login')">Customer Login →</button>
+  <button class="secondary" onclick="show('register')">＋ নতুন Registration</button>
+  <button class="gold" onclick="show('adminLogin')">Admin Login</button>
+ </div>
 </section>
+
+<!-- REGISTER -->
+<section id="register" class="hidden">
+ <div class="card">
+  <h2>নতুন Customer Registration</h2>
+  <p class="small">আপনার তথ্য দিয়ে অ্যাকাউন্ট খুলুন।</p>
+  <label>আপনার নাম</label>
+  <input id="rname" placeholder="সম্পূর্ণ নাম">
+  <label>মোবাইল নম্বর</label>
+  <input id="rphone" type="tel" placeholder="মোবাইল নম্বর">
+  <label>৪-৬ সংখ্যার PIN</label>
+  <input id="rpin" type="password" inputmode="numeric" maxlength="6" placeholder="নতুন PIN">
+  <button onclick="register()">অ্যাকাউন্ট তৈরি করুন</button>
+  <button class="secondary" onclick="show('home')">← ফিরে যান</button>
+ </div>
+</section>
+
+<!-- CUSTOMER LOGIN -->
+<section id="login" class="hidden">
+ <div class="card">
+  <h2>Customer Login</h2>
+  <p class="small">আপনার নিবন্ধিত ফোন ও PIN দিন।</p>
+  <label>মোবাইল নম্বর</label>
+  <input id="lphone" type="tel" placeholder="মোবাইল নম্বর">
+  <label>PIN</label>
+  <input id="lpin" type="password" inputmode="numeric" maxlength="6" placeholder="আপনার PIN">
+  <button onclick="login()">Login করুন</button>
+  <button class="secondary" onclick="show('register')">নতুন Registration</button>
+  <button class="secondary" onclick="show('home')">← ফিরে যান</button>
+ </div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="hidden">
+ <div class="card">
+  <h2>Admin Login</h2>
+  <label>Username</label>
+  <input id="aname" placeholder="Admin Username">
+  <label>Password</label>
+  <input id="apass" type="password" placeholder="Admin Password">
+  <button class="gold" onclick="adminLogin()">Admin প্রবেশ</button>
+  <button class="secondary" onclick="show('home')">← ফিরে যান</button>
+  <p class="small">Demo Login: admin / 123456</p>
+ </div>
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+<section id="customer" class="hidden">
+ <div class="card">
+  <div class="section-title">
+   <h2>Customer Dashboard</h2>
+   <span class="tag Approved">Active</span>
+  </div>
+  <p id="welcome"></p>
+
+  <div class="hero">
+   <div class="small">PROBASHI REMITTANCE</div>
+   <h2 style="color:white">আপনার সেবা কেন্দ্র</h2>
+   <p class="small">আপনার লেনদেনের অনুরোধ এখানে পরিচালনা করুন।</p>
+  </div>
+
+  <div class="rate">
+   <div>🇪🇬 EGP → 🇧🇩 BDT</div>
+   <strong id="customerRate">১ EGP = ৭ BDT</strong>
+   <div class="small" id="customerCharge">Service Charge: ২%</div>
+  </div>
+
+  <h2>টাকা হিসাব করুন</h2>
+  <label>কত EGP পাঠাবেন?</label>
+  <input id="sendEGP" type="number" min="0" placeholder="EGP Amount" oninput="calculateBDT()">
+  <div class="stat">
+   বাংলাদেশে আনুমানিক পাবেন
+   <strong id="receiveBDT">0 BDT</strong>
+  </div>
+  <p class="small">এটি শুধু ডেমো হিসাব। প্রকৃত বিনিময় হার Admin নির্ধারণ করবেন।</p>
+ </div>
+
+ <div class="card">
+  <h2>টাকা পাঠানোর অনুরোধ</h2>
+  <label>প্রাপকের নাম</label>
+  <input id="receiver" placeholder="প্রাপকের সম্পূর্ণ নাম">
+  <label>প্রাপকের মোবাইল নম্বর</label>
+  <input id="rnumber" type="tel" placeholder="বাংলাদেশি মোবাইল নম্বর">
+  <label>কত EGP পাঠাবেন?</label>
+  <input id="amount" type="number" min="1" placeholder="EGP Amount">
+  <button onclick="sendMoney()">Send Money Request →</button>
+  <p class="small">অনুরোধ জমা হলে Admin অনুমোদন করবেন। এই ডেমোতে প্রকৃত টাকা পাঠানো হয় না।</p>
+ </div>
+
+ <div class="card">
+  <h2>Transaction History</h2>
+  <div id="myTransactions"></div>
+  <button class="secondary" onclick="logout()">Logout</button>
+ </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="hidden">
+ <div class="card">
+  <h2>Admin Dashboard</h2>
+  <p class="small">PROBASHI REMITTANCE Management Center</p>
+
+  <div class="grid">
+   <div class="stat">মোট Customer<strong id="totalUsers">0</strong></div>
+   <div class="stat">মোট Request<strong id="totalTx">0</strong></div>
+   <div class="stat">Pending<strong id="pendingTx">0</strong></div>
+   <div class="stat">Approved<strong id="approvedTx">0</strong></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Exchange Rate Management</h2>
+  <div class="rate" id="adminRateInfo">Loading...</div>
+  <label>১ EGP কত BDT?</label>
+  <input id="newRate" type="number" min="0.01" step="0.01" placeholder="Exchange Rate">
+  <label>Service Charge (%)</label>
+  <input id="newCharge" type="number" min="0" max="100" step="0.1" placeholder="Service Charge">
+  <button class="gold" onclick="updateRate()">Update Rate</button>
+ </div>
+
+ <div class="card">
+  <h2>Customer Management</h2>
+  <input id="searchUser" placeholder="নাম বা ফোন দিয়ে খুঁজুন" oninput="renderAdmin()">
+  <div id="usersList"></div>
+ </div>
+
+ <div class="card">
+  <h2>Transaction Management</h2>
+  <select id="txFilter" onchange="renderAdmin()">
+   <option value="all">সব Transaction</option>
+   <option value="Pending">Pending</option>
+   <option value="Approved">Approved</option>
+   <option value="Rejected">Rejected</option>
+  </select>
+  <div id="txList"></div>
+  <button class="gold" onclick="downloadCSV()">Download CSV Report</button>
+  <button class="secondary" onclick="logout()">Logout</button>
+ </div>
+</section>
+
 </main>
-<footer>PROBASHI REMITTANCE • Demo Version</footer>
+
+<footer>
+ PROBASHI REMITTANCE • DEMO VERSION<br>
+ © 2026 • Customer & Admin Portal
+</footer>
 
 <script>
-const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
-const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let users=get('pro_users'),txs=get('pro_txs'),current=null;
+// STORAGE
+function get(key, fallback=[]){
+ try{
+  let value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(e){return fallback}
+}
+function put(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+function refreshData(){
+ users=get('pro_users');
+ txs=get('pro_txs');
+}
+let users=get('pro_users');
+let txs=get('pro_txs');
+let current=null;
 
+// SAFE HTML
+function esc(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+// PAGE NAVIGATION
 function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+ if(id==='customer'){
+  showRate();
+  calculateBDT();
+ }
 }
+
+// REGISTRATION
 function register(){
-let name=rname.value.trim(),phone=rphone.value.trim(),pin=rpin.value.trim();
-if(!name||!phone||pin.length<4){alert('সব তথ্য দিন। PIN কমপক্ষে ৪ সংখ্যা হতে হবে।');return}
-if(users.some(u=>u.phone===phone)){alert('এই নম্বরে অ্যাকাউন্ট আছে।');return}
-users.push({name,phone,pin,active:true});
-put('pro_users',users);alert('Registration সফল হয়েছে।');show('login');
+ refreshData();
+ let name=document.getElementById('rname').value.trim();
+ let phone=document.getElementById('rphone').value.trim();
+ let pin=document.getElementById('rpin').value.trim();
+
+ if(!name||!phone||!/^\d{4,6}$/.test(pin)){
+  alert('সব তথ্য দিন। PIN ৪-৬ সংখ্যার হতে হবে।');
+  return;
+ }
+ if(users.some(u=>u.phone===phone)){
+  alert('এই নম্বরে অ্যাকাউন্ট আছে।');
+  return;
+ }
+ users.push({name,phone,pin,active:true});
+ put('pro_users',users);
+
+ document.getElementById('rname').value='';
+ document.getElementById('rphone').value='';
+ document.getElementById('rpin').value='';
+
+ alert('Registration সফল হয়েছে। এখন Login করুন।');
+ show('login');
 }
+
+// CUSTOMER LOGIN
 function login(){
-let phone=lphone.value.trim(),pin=lpin.value.trim();
-let u=users.find(x=>x.phone===phone&&x.pin===pin&&x.active!==false);
-if(!u){alert('ফোন বা PIN ভুল, অথবা অ্যাকাউন্ট বন্ধ।');return}
-current=u;welcome.innerText='স্বাগতম, '+u.name;renderCustomer();show('customer');
+ refreshData();
+ let phone=document.getElementById('lphone').value.trim();
+ let pin=document.getElementById('lpin').value.trim();
+
+ let u=users.find(x=>x.phone===phone&&x.pin===pin&&x.active!==false);
+
+ if(!u){
+  alert('ফোন বা PIN ভুল, অথবা অ্যাকাউন্ট বন্ধ।');
+  return;
+ }
+ current=u;
+ document.getElementById('welcome').innerText='স্বাগতম, '+u.name;
+ renderCustomer();
+ show('customer');
 }
+
+// ADMIN LOGIN
 function adminLogin(){
-if(aname.value==='admin'&&apass.value==='123456'){renderAdmin();show('admin')}
-else alert('Admin তথ্য ভুল।');
+ if(
+  document.getElementById('aname').value==='admin'&&
+  document.getElementById('apass').value==='123456'
+ ){
+  renderAdmin();
+  show('admin');
+ }else{
+  alert('Admin তথ্য ভুল।');
+ }
 }
-function sendMoney(){
-let receiverName=receiver.value.trim(),number=rnumber.value.trim(),amount=Number(document.getElementById('amount').value);
-if(!receiverName||!number||amount<=0){alert('সঠিক তথ্য দিন।');return}
-txs.push({id:Date.now(),phone:current.phone,name:current.name,receiver:receiverName,number,amount,status:'Pending',date:new Date().toLocaleString()});
-put('pro_txs',txs);receiver.value='';rnumber.value='';document.getElementById('amount').value='';
-alert('Request জমা হয়েছে: Pending');renderCustomer();
-}
- function login(){
-let phone=document.getElementById('lphone').value.trim();
-let pin=document.getElementById('lpin').value.trim();
-let users=JSON.parse(localStorage.getItem('pro_users')||'[]');
-let u=users.find(x=>x.phone===phone&&x.pin===pin&&x.active!==false);
-if(!u){alert('ফোন বা PIN ভুল');return;}
-current=u;
-document.getElementById('welcome').innerText='স্বাগতম, '+u.name;
-renderCustomer();
-show('customer');
-}
+
+// CUSTOMER DASHBOARD
 function renderCustomer(){
-myTransactions.innerHTML='';
-txs.filter(t=>t.phone===current.phone).slice().reverse().forEach(t=>{
-myTransactions.innerHTML+=`<div class="item">প্রাপক: ${t.receiver}<br>পরিমাণ: ${t.amount}<br>Status: <span class="tag">${t.status}</span><br><span class="small">${t.date}</span></div>`;
-});
-if(!myTransactions.innerHTML)myTransactions.innerHTML='<p class="small">এখনো কোনো Transaction নেই।</p>';
+ if(!current)return;
+ refreshData();
+ let fresh=users.find(u=>u.phone===current.phone);
+ if(!fresh||fresh.active===false){
+  alert('আপনার অ্যাকাউন্ট বন্ধ করা হয়েছে।');
+  logout();
+  return;
+ }
+ current=fresh;
+
+ let box=document.getElementById('myTransactions');
+ let list=txs.filter(t=>t.phone===current.phone).slice().reverse();
+
+ box.innerHTML=list.map(t=>`
+  <div class="item">
+   <b>প্রাপক:</b> ${esc(t.receiver)}<br>
+   <b>প্রাপকের ফোন:</b> ${esc(t.number)}<br>
+   <b>পরিমাণ:</b> ${esc(t.amount)} EGP<br>
+   <b>BDT হিসাব:</b> ${Number(t.receiveBDT||0).toFixed(2)} BDT<br>
+   <b>Status:</b> <span class="tag ${esc(t.status)}">${esc(t.status)}</span><br>
+   <span class="small">${esc(t.date)}</span>
+  </div>
+ `).join('')||'<p class="small">এখনো কোনো Transaction নেই।</p>';
 }
+
+// SEND MONEY REQUEST
+function sendMoney(){
+ if(!current)return;
+ refreshData();
+
+ let receiverName=document.getElementById('receiver').value.trim();
+ let number=document.getElementById('rnumber').value.trim();
+ let amount=Number(document.getElementById('amount').value);
+
+ if(!receiverName||!number||!Number.isFinite(amount)||amount<=0){
+  alert('প্রাপকের তথ্য ও সঠিক পরিমাণ দিন।');
+  return;
+ }
+
+ let rate=Number(localStorage.getItem('pro_rate')||7);
+ let charge=Number(localStorage.getItem('pro_charge')||2);
+ let receiveBDT=amount*rate*(1-charge/100);
+
+ txs.push({
+  id:Date.now(),
+  phone:current.phone,
+  name:current.name,
+  receiver:receiverName,
+  number:number,
+  amount:amount,
+  receiveBDT:receiveBDT,
+  status:'Pending',
+  date:new Date().toLocaleString()
+ });
+
+ put('pro_txs',txs);
+
+ document.getElementById('receiver').value='';
+ document.getElementById('rnumber').value='';
+ document.getElementById('amount').value='';
+
+ alert('আপনার Request জমা হয়েছে। Status: Pending');
+ renderCustomer();
+}
+
+// ADMIN DASHBOARD
 function renderAdmin(){
-users=get('pro_users');txs=get('pro_txs');
-totalUsers.innerText=users.length;totalTx.innerText=txs.length;
-let q=(searchUser.value||'').toLowerCase();
-usersList.innerHTML=users.filter(u=>(u.name+u.phone).toLowerCase().includes(q)).map(u=>
-`<div class="item"><b>${u.name}</b><br>${u.phone}<br>Status: ${u.active===false?'বন্ধ':'সক্রিয়'}<button class="secondary" onclick="toggleUser('${u.phone}')">${u.active===false?'Activate':'Deactivate'}</button></div>`).join('')||'কোনো Customer নেই';
-let f=txFilter.value;
-txList.innerHTML=txs.filter(t=>f==='all'||t.status===f).slice().reverse().map(t=>
-`<div class="item"><b>${t.name}</b> → ${t.receiver}<br>ফোন: ${t.phone}<br>প্রাপকের ফোন: ${t.number}<br>পরিমাণ: ${t.amount}<br>Status: <span class="tag">${t.status}</span><br><span class="small">${t.date}</span>${t.status==='Pending'?`<button class="gold" onclick="changeTx(${t.id},'Approved')">Approve</button><button onclick="changeTx(${t.id},'Rejected')">Reject</button>`:''}</div>`).join('')||'কোনো Transaction নেই';
+ refreshData();
+
+ document.getElementById('totalUsers').innerText=users.length;
+ document.getElementById('totalTx').innerText=txs.length;
+ document.getElementById('pendingTx').innerText=txs.filter(t=>t.status==='Pending').length;
+ document.getElementById('approvedTx').innerText=txs.filter(t=>t.status==='Approved').length;
+
+ let q=document.getElementById('searchUser').value.toLowerCase();
+
+ document.getElementById('usersList').innerHTML=
+ users.filter(u=>(u.name+' '+u.phone).toLowerCase().includes(q))
+ .map(u=>`
+  <div class="item">
+   <b>${esc(u.name)}</b><br>
+   ফোন: ${esc(u.phone)}<br>
+   Status: ${u.active===false?'বন্ধ':'সক্রিয়'}
+   <button class="secondary" onclick="toggleUser(decodeURIComponent('${encodeURIComponent(u.phone)}'))">
+    ${u.active===false?'Activate':'Deactivate'}
+   </button>
+  </div>
+ `).join('')||'<p class="small">কোনো Customer নেই।</p>';
+
+ let filter=document.getElementById('txFilter').value;
+
+ document.getElementById('txList').innerHTML=
+ txs.filter(t=>filter==='all'||t.status===filter)
+ .slice().reverse().map(t=>`
+  <div class="item">
+   <b>${esc(t.name)}</b> → ${esc(t.receiver)}<br>
+   Customer Phone: ${esc(t.phone)}<br>
+   Receiver Phone: ${esc(t.number)}<br>
+   Amount: ${esc(t.amount)} EGP<br>
+   BDT: ${Number(t.receiveBDT||0).toFixed(2)}<br>
+   Status: <span class="tag ${esc(t.status)}">${esc(t.status)}</span><br>
+   <span class="small">${esc(t.date)}</span>
+   ${t.status==='Pending'?`
+    <button class="gold" onclick="changeTx(${Number(t.id)},'Approved')">Approve</button>
+    <button class="danger" onclick="changeTx(${Number(t.id)},'Rejected')">Reject</button>
+   `:''}
+  </div>
+ `).join('')||'<p class="small">কোনো Transaction নেই।</p>';
+
+ showRate();
 }
+
+// CUSTOMER ACTIVATE / DEACTIVATE
 function toggleUser(phone){
-users=get('pro_users');let u=users.find(x=>x.phone===phone);u.active=u.active===false?true:false;put('pro_users',users);renderAdmin();
+ refreshData();
+ let u=users.find(x=>x.phone===phone);
+ if(!u)return;
+ u.active=u.active===false?true:false;
+ put('pro_users',users);
+ renderAdmin();
 }
+
+// TRANSACTION APPROVAL
 function changeTx(id,status){
-txs=get('pro_txs');let t=txs.find(x=>x.id===id);if(t)t.status=status;put('pro_txs',txs);renderAdmin();
+ refreshData();
+ let t=txs.find(x=>x.id===id);
+ if(!t||t.status!=='Pending')return;
+
+ t.status=status;
+ put('pro_txs',txs);
+ renderAdmin();
+ alert('Transaction Status আপডেট হয়েছে।');
 }
-function downloadCSV(){
-let rows=[['Customer','Phone','Receiver','Receiver Phone','Amount','Status','Date'],...txs.map(t=>[t.name,t.phone,t.receiver,t.number,t.amount,t.status,t.date])];
-let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='transactions.csv';a.click();URL.revokeObjectURL(a.href);
-}
-function logout(){current=null;show('home')}
-// Exchange Rate Management
-if(!localStorage.getItem('pro_rate')){
+
+// EXCHANGE RATE DEFAULTS
+if(localStorage.getItem('pro_rate')===null){
  localStorage.setItem('pro_rate','7');
 }
-if(!localStorage.getItem('pro_charge')){
+if(localStorage.getItem('pro_charge')===null){
  localStorage.setItem('pro_charge','2');
 }
+
+// RATE DISPLAY
+function showRate(){
+ let rate=Number(localStorage.getItem('pro_rate')||7);
+ let charge=Number(localStorage.getItem('pro_charge')||2);
+
+ document.getElementById('customerRate').innerText=
+ '১ EGP = '+rate+' BDT';
+ document.getElementById('customerCharge').innerText=
+ 'Service Charge: '+charge+'%';
+
+ document.getElementById('adminRateInfo').innerHTML=
+ '১ EGP = '+rate+' BDT<br>Service Charge = '+charge+'%';
+
+ document.getElementById('newRate').value=rate;
+ document.getElementById('newCharge').value=charge;
+}
+
+// RATE UPDATE
 function updateRate(){
  let rate=Number(document.getElementById('newRate').value);
  let charge=Number(document.getElementById('newCharge').value);
- if(rate<=0 || charge<0 || !Number.isFinite(rate+charge)){
-  alert('সঠিক Rate ও Charge দিন');return;
+
+ if(!Number.isFinite(rate)||!Number.isFinite(charge)||
+ rate<=0||charge<0||charge>100){
+  alert('সঠিক Rate ও Charge দিন।');
+  return;
  }
- localStorage.setItem('pro_rate',rate);
- localStorage.setItem('pro_charge',charge);
- alert('Exchange Rate ও Service Charge আপডেট হয়েছে');
+
+ localStorage.setItem('pro_rate',String(rate));
+ localStorage.setItem('pro_charge',String(charge));
+
  showRate();
+ alert('Exchange Rate ও Service Charge আপডেট হয়েছে।');
 }
-function showRate(){
- let r=Number(localStorage.getItem('pro_rate'));
- let c=Number(localStorage.getItem('pro_charge'));
- let box=document.getElementById('rateInfo');
- if(box) box.innerHTML='১ EGP = '+r+' BDT<br>Service Charge = '+c+'%';
-}
+
+// CURRENCY CALCULATOR
 function calculateBDT(){
  let egp=Number(document.getElementById('sendEGP').value);
- let r=Number(localStorage.getItem('pro_rate'));
- let c=Number(localStorage.getItem('pro_charge'));
- document.getElementById('receiveBDT').innerText=
- egp>0?(egp*r*(1-c/100)).toFixed(2)+' BDT':'0 BDT';
+ let rate=Number(localStorage.getItem('pro_rate')||7);
+ let charge=Number(localStorage.getItem('pro_charge')||2);
+
+ let result=egp>0&&Number.isFinite(egp)?
+ (egp*rate*(1-charge/100)).toFixed(2)+' BDT':'0 BDT';
+
+ document.getElementById('receiveBDT').innerText=result;
 }
+
+// CSV REPORT
+function downloadCSV(){
+ refreshData();
+
+ let rows=[
+  ['Customer','Phone','Receiver','Receiver Phone','EGP','BDT','Status','Date'],
+  ...txs.map(t=>[
+   t.name,t.phone,t.receiver,t.number,t.amount,
+   t.receiveBDT||0,t.status,t.date
+  ])
+ ];
+
+ let csv=rows.map(row=>
+  row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')
+ ).join('\n');
+
+ let blob=new Blob(['\uFEFF'+csv],{
+  type:'text/csv;charset=utf-8'
+ });
+
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='probashi-transactions.csv';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+// LOGOUT
+function logout(){
+ current=null;
+ document.getElementById('lphone').value='';
+ document.getElementById('lpin').value='';
+ show('home');
+}
+
+// INITIAL DISPLAY
+show('home');
+showRate();
 </script>
 </body>
 </html>
